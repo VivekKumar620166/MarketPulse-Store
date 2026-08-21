@@ -1,0 +1,7 @@
+# MarketPulse-Store Project Guidelines
+
+- Keep `domain/` pure Dart with zero Flutter widget or Dio imports.
+- Back catalog lists with Stale-While-Revalidate cache (`SwrCacheService`).
+- Debounce product search events by 400ms inside `CatalogBloc`.
+- Protect concurrent 401 responses with single-flight `Completer` mutex in `ApiClient`.
+- Put theme tokens, reusable cards, and currency formatters in `core/theme/` and `core/utils/`.
