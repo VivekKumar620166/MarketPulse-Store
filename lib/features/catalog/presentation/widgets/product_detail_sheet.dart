@@ -39,11 +39,11 @@ class ProductDetailSheet extends StatelessWidget {
           const SizedBox(height: AppDimens.spaceSm),
           AppMetricRow(label: AppStrings.mrpPrefix, value: StoreFormatters.formatUsd(product.mrpUsd)),
           AppMetricRow(
-            label: '${AppStrings.moqPrefix} (${product.moq} units)',
+            label: AppStrings.moqLabel(product.moq),
             value: StoreFormatters.formatUsd(product.priceUsd),
             valueColor: AppColors.accentEmerald,
           ),
-          AppMetricRow(label: 'Batch Expiry', value: product.batchExpiry),
+          AppMetricRow(label: AppStrings.batchExpiryLabel, value: product.batchExpiry),
           if (product.slabs.isNotEmpty) ...[
             const SizedBox(height: AppDimens.spaceSm),
             Text(AppStrings.bulkTiersHeading, style: Theme.of(context).textTheme.titleSmall),
@@ -58,7 +58,7 @@ class ProductDetailSheet extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('${slab.minQty}+ units'),
+                    Text(AppStrings.slabMinUnits(slab.minQty)),
                     Text(
                       '${StoreFormatters.formatUsd(slab.unitPriceUsd)} (${StoreFormatters.formatPercentSaved(product.mrpUsd, slab.unitPriceUsd)})',
                       style: const TextStyle(color: AppColors.accentEmerald),
@@ -70,7 +70,7 @@ class ProductDetailSheet extends StatelessWidget {
           ],
           const SizedBox(height: AppDimens.spaceMd),
           AppButton(
-            label: '${AppStrings.addMoqCta} (${product.moq})',
+            label: AppStrings.addMoqButtonLabel(product.moq),
             fullWidth: true,
             onPressed: () {
               onAddMoq();

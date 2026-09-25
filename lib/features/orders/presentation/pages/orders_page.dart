@@ -47,7 +47,11 @@ class OrdersPage extends StatelessWidget {
                   ),
                   const SizedBox(height: AppDimens.spaceXs),
                   Text(
-                    '${po.lines.length} SKUs · ${StoreFormatters.formatUsd(po.payableTotalUsd)} · ${StoreFormatters.formatTimestamp(po.createdAt)}',
+                    AppStrings.orderMetaLine(
+                      po.lines.length,
+                      StoreFormatters.formatUsd(po.payableTotalUsd),
+                      StoreFormatters.formatTimestamp(po.createdAt),
+                    ),
                     style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
                   ),
                   const SizedBox(height: AppDimens.spaceSm),

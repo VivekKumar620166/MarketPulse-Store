@@ -1,3 +1,4 @@
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/enums/store_enums.dart';
 import '../../domain/entities/retailer_session_entity.dart';
 import '../../domain/repositories/auth_repository.dart';
@@ -20,8 +21,8 @@ class AuthRepositoryImpl implements AuthRepository {
     final stored = await _local.readSession();
     if (stored != null) return stored.toEntity();
     final seeded = await _remote.authenticate(
-      gstin: '27AAACP1234A1Z5',
-      email: 'buyer@apexmedicos.in',
+      gstin: AppStrings.demoGstin,
+      email: AppStrings.demoEmail,
     );
     await _local.saveSession(seeded);
     return seeded.toEntity();

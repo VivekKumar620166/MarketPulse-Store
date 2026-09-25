@@ -1,3 +1,5 @@
+import '../constants/app_strings.dart';
+
 class StoreValidators {
   StoreValidators._();
 
@@ -6,21 +8,21 @@ class StoreValidators {
 
   static String? validateGstin(String value) {
     final trimmed = value.trim().toUpperCase();
-    if (trimmed.isEmpty) return 'GSTIN is required';
-    if (!_gstinPattern.hasMatch(trimmed)) return 'Enter valid 15-character GSTIN';
+    if (trimmed.isEmpty) return AppStrings.errGstinRequired;
+    if (!_gstinPattern.hasMatch(trimmed)) return AppStrings.errGstinInvalid;
     return null;
   }
 
   static String? validateEmail(String value) {
     final trimmed = value.trim();
-    if (trimmed.isEmpty) return 'Business email is required';
-    if (!_emailPattern.hasMatch(trimmed)) return 'Enter valid business email';
+    if (trimmed.isEmpty) return AppStrings.errEmailRequired;
+    if (!_emailPattern.hasMatch(trimmed)) return AppStrings.errEmailInvalid;
     return null;
   }
 
   static String? validatePositiveAmount(String raw) {
     final parsed = double.tryParse(raw.trim());
-    if (parsed == null || parsed <= 0) return 'Enter a valid positive rate';
+    if (parsed == null || parsed <= 0) return AppStrings.errPositiveRate;
     return null;
   }
 }

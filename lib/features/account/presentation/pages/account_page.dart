@@ -39,12 +39,15 @@ class AccountPage extends StatelessWidget {
                       Expanded(
                         child: Text(session.storeName, style: Theme.of(context).textTheme.titleMedium),
                       ),
-                      const AppStatusBadge(label: 'KYC VERIFIED', tone: AppBadgeTone.success),
+                      const AppStatusBadge(
+                        label: AppStrings.kycVerifiedBadge,
+                        tone: AppBadgeTone.success,
+                      ),
                     ],
                   ),
                   const SizedBox(height: AppDimens.spaceSm),
-                  AppMetricRow(label: 'GSTIN', value: session.gstin),
-                  AppMetricRow(label: 'Buyer Email', value: session.email),
+                  AppMetricRow(label: AppStrings.gstinLabel, value: session.gstin),
+                  AppMetricRow(label: AppStrings.buyerEmailLabel, value: session.email),
                 ],
               ),
             ),
@@ -62,12 +65,12 @@ class AccountPage extends StatelessWidget {
                   ),
                   const SizedBox(height: AppDimens.spaceSm),
                   AppMetricRow(
-                    label: 'Available Credit',
+                    label: AppStrings.availableCreditLabel,
                     value: StoreFormatters.formatUsd(session.availableCreditUsd),
                     valueColor: AppColors.accentEmerald,
                   ),
                   AppMetricRow(
-                    label: 'Credit Limit',
+                    label: AppStrings.creditLimitLabel,
                     value: StoreFormatters.formatUsd(session.creditLimitUsd),
                   ),
                 ],
@@ -84,9 +87,9 @@ class AccountPage extends StatelessWidget {
                     items: DeliverySlotWindow.values,
                     selected: session.preferredSlot,
                     labelBuilder: (s) => switch (s) {
-                      DeliverySlotWindow.morningSameDay => 'Morning Same-Day',
-                      DeliverySlotWindow.afternoonExpress => 'Afternoon Express',
-                      DeliverySlotWindow.nextDayStandard => 'Next-Day Standard',
+                      DeliverySlotWindow.morningSameDay => AppStrings.slotMorning,
+                      DeliverySlotWindow.afternoonExpress => AppStrings.slotAfternoon,
+                      DeliverySlotWindow.nextDayStandard => AppStrings.slotNextDay,
                     },
                     onSelected: (slot) =>
                         context.read<AuthBloc>().add(DeliverySlotUpdated(slot)),

@@ -61,10 +61,10 @@ class CatalogPage extends StatelessWidget {
                       }
                     },
                     items: const [
-                      DropdownMenuItem(value: ProductSortOrder.relevance, child: Text('Sort: Default')),
-                      DropdownMenuItem(value: ProductSortOrder.priceAsc, child: Text('Price: Low-High')),
-                      DropdownMenuItem(value: ProductSortOrder.priceDesc, child: Text('Price: High-Low')),
-                      DropdownMenuItem(value: ProductSortOrder.highestStock, child: Text('Stock: Highest')),
+                      DropdownMenuItem(value: ProductSortOrder.relevance, child: Text(AppStrings.sortDefault)),
+                      DropdownMenuItem(value: ProductSortOrder.priceAsc, child: Text(AppStrings.sortPriceLow)),
+                      DropdownMenuItem(value: ProductSortOrder.priceDesc, child: Text(AppStrings.sortPriceHigh)),
+                      DropdownMenuItem(value: ProductSortOrder.highestStock, child: Text(AppStrings.sortStockHigh)),
                     ],
                   ),
                 ],

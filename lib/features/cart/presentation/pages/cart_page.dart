@@ -76,14 +76,17 @@ class _CartPageState extends State<CartPage> {
                               children: [
                                 Text(line.product.title, style: Theme.of(context).textTheme.titleSmall),
                                 Text(
-                                  '${StoreFormatters.formatUsd(line.appliedUnitPriceUsd)}/unit · ${StoreFormatters.formatUsd(line.lineTotalUsd)}',
+                                  AppStrings.cartLineMeta(
+                                    StoreFormatters.formatUsd(line.appliedUnitPriceUsd),
+                                    StoreFormatters.formatUsd(line.lineTotalUsd),
+                                  ),
                                   style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
                                 ),
                               ],
                             ),
                           ),
                           AppButton(
-                            label: '-',
+                            label: AppStrings.decrementSymbol,
                             variant: AppButtonVariant.outlined,
                             onPressed: () => context.read<CartBloc>().add(
                                   UpdateCartLineQtyPressed(
@@ -97,7 +100,7 @@ class _CartPageState extends State<CartPage> {
                             child: Text('${line.quantity}'),
                           ),
                           AppButton(
-                            label: '+',
+                            label: AppStrings.incrementSymbol,
                             variant: AppButtonVariant.outlined,
                             onPressed: () => context.read<CartBloc>().add(
                                   UpdateCartLineQtyPressed(

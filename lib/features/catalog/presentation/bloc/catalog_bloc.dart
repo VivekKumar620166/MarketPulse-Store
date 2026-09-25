@@ -89,14 +89,7 @@ class CatalogState extends Equatable {
 
   const CatalogState({
     this.products = const [],
-    this.availableCategories = const [
-      AppStrings.allCategories,
-      'Diagnostics',
-      'FMCG',
-      'Devices',
-      'Surgical',
-      'Logistics',
-    ],
+    this.availableCategories = AppStrings.defaultCategories,
     this.query = '',
     this.selectedCategory = AppStrings.allCategories,
     this.sortOrder = ProductSortOrder.relevance,

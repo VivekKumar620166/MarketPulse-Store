@@ -76,7 +76,7 @@ class _RfqPageState extends State<RfqPage> {
                                   if (!msg.isFromBuyer && msg.quotedUnitRateUsd != null) ...[
                                     const SizedBox(height: AppDimens.spaceXs),
                                     Text(
-                                      'Slab Rate: ${StoreFormatters.formatUsd(msg.quotedUnitRateUsd!)}',
+                                      '${AppStrings.slabRatePrefix}${StoreFormatters.formatUsd(msg.quotedUnitRateUsd!)}',
                                       style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
                                     ),
                                   ],
