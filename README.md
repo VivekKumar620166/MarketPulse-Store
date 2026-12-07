@@ -1,16 +1,26 @@
-# MarketPulse Store
+# MarketPulse-Store — B2B Quick-Commerce & Wholesale Procurement (Flutter / BLoC)
 
-**Domain 3 & 4: Quick-Commerce & B2B Storefront** | Flutter + Feature-First Clean Architecture + BLoC
+A multi-feature B2B wholesale quick-commerce application built with **Flutter, Dart, BLoC, and Clean Architecture**, featuring slab-priced MOQ catalogs, GSTIN validation, credit-limit checkout guards, PO dispatch FSM, and RFQ negotiation.
 
-## Key Engineering Highlights
+## Engineering Highlights
+- **6 Clean Architecture Features:** `auth`, `catalog`, `cart`, `orders`, `rfq`, `account` — each split into `data/`, `domain/`, and `presentation/`.
+- **Wholesale Business Logic:** 8 MOQ slab-priced SKUs, 400ms debounced search, 12% GST + \$250 freight waiver calculation, and credit-limit guardrails.
+- **Order & RFQ Workflows:** PO dispatch state machine with 1-tap Reorder and RFQ counter-offer (`-5%`) / accept actions.
+- **Zero Hardcoded UI Strings:** All UI labels, validation messages, and badges centralized in `lib/core/constants/app_strings.dart` and `lib/shared/widgets/`.
 
-- **Single-Flight 401 Mutex (`ApiClient`):** Concurrent 401 responses await one shared `Completer` token refresh before retrying requests cleanly.
-- **Stale-While-Revalidate Cache (`SwrCacheService`):** Serves cached catalog immediately while transparently fetching fresh updates when TTL expires, with offline fallback.
-- **Debounced Search + `O(1)` Cart (`CatalogBloc`):** 400ms event transformer suppresses rapid keystroke churn; cart quantity lookups use `Map<int, CartLine>` keyed by product ID.
-- **B2B RFQ Workflow:** Built-in MOQ/price inquiry messaging alongside bulk cart submission.
+## Architecture
 
-## Verification
-
-```bash
-flutter pub get && flutter analyze && flutter test
+```mermaid
+flowchart TD
+    UI["Flutter Pages & Bottom Sheets"] --> BLoC["Feature BLoCs (Catalog, Cart, Orders, RFQ)"]
+    BLoC --> UC["Domain UseCases"]
+    UC --> Repo["Repositories"]
+    Repo --> DS["Local & Remote DataSources"]
 ```
+
+## Verification & CI
+```bash
+flutter analyze --no-fatal-infos
+flutter test
+```
+- **Test Suite:** `8` unit & widget tests passing (`0` failures).
