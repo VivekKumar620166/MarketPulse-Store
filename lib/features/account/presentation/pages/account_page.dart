@@ -11,12 +11,12 @@ import '../../../../shared/widgets/app_filter_chip_strip.dart';
 import '../../../../shared/widgets/app_metric_row.dart';
 import '../../../../shared/widgets/app_status_badge.dart';
 import '../../../auth/presentation/bloc/auth_bloc.dart';
-import '../../../catalog/data/datasources/catalog_local_ds.dart';
+import '../../../catalog/domain/repositories/catalog_repository.dart';
 
 class AccountPage extends StatelessWidget {
-  final CatalogLocalDataSource catalogCache;
+  final CatalogRepository catalogRepository;
 
-  const AccountPage({super.key, required this.catalogCache});
+  const AccountPage({super.key, required this.catalogRepository});
 
   @override
   Widget build(BuildContext context) {
@@ -103,7 +103,7 @@ class AccountPage extends StatelessWidget {
               variant: AppButtonVariant.outlined,
               fullWidth: true,
               onPressed: () async {
-                await catalogCache.clearCatalogCache();
+                await catalogRepository.clearCatalogCache();
                 if (!context.mounted) return;
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(content: Text(AppStrings.cacheClearedToast)),

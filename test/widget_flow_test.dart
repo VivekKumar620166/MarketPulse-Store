@@ -71,7 +71,7 @@ void main() {
       )..add(const OrdersLoaded()),
       rfqBloc: RfqBloc(repository: rfqRepo, sendRfq: SendRfqUseCase(rfqRepo))
         ..add(const RfqStarted()),
-      catalogLocalCache: catalogLocal,
+      catalogRepository: catalogRepo,
     );
 
     await tester.pumpWidget(MarketPulseApp(deps: deps));

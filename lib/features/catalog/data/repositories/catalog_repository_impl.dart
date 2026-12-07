@@ -16,6 +16,9 @@ class CatalogRepositoryImpl implements CatalogRepository {
         _remote = remote;
 
   @override
+  Future<void> clearCatalogCache() => _local.clearCatalogCache();
+
+  @override
   Stream<CatalogBatchEntity> watchProducts({String query = ''}) async* {
     final cacheKey = 'catalog_${query.trim().toLowerCase()}';
     final cachedEntry = await _local.readCachedProducts(cacheKey);

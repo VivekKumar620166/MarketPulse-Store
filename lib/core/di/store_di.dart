@@ -14,6 +14,7 @@ import '../../features/cart/presentation/bloc/cart_bloc.dart';
 import '../../features/catalog/data/datasources/catalog_local_ds.dart';
 import '../../features/catalog/data/datasources/catalog_remote_ds.dart';
 import '../../features/catalog/data/repositories/catalog_repository_impl.dart';
+import '../../features/catalog/domain/repositories/catalog_repository.dart';
 import '../../features/catalog/domain/usecases/watch_catalog_usecase.dart';
 import '../../features/catalog/presentation/bloc/catalog_bloc.dart';
 import '../../features/orders/data/datasources/orders_local_ds.dart';
@@ -32,7 +33,7 @@ class StoreDependencies {
   final CartBloc cartBloc;
   final OrdersBloc ordersBloc;
   final RfqBloc rfqBloc;
-  final CatalogLocalDataSource catalogLocalCache;
+  final CatalogRepository catalogRepository;
 
   const StoreDependencies({
     required this.authBloc,
@@ -40,7 +41,7 @@ class StoreDependencies {
     required this.cartBloc,
     required this.ordersBloc,
     required this.rfqBloc,
-    required this.catalogLocalCache,
+    required this.catalogRepository,
   });
 
   factory StoreDependencies.createDefault() {
@@ -89,7 +90,7 @@ class StoreDependencies {
         repository: rfqRepo,
         sendRfq: SendRfqUseCase(rfqRepo),
       )..add(const RfqStarted()),
-      catalogLocalCache: catalogLocal,
+      catalogRepository: catalogRepo,
     );
   }
 }

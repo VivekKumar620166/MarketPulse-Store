@@ -8,7 +8,7 @@ import 'features/auth/presentation/bloc/auth_bloc.dart';
 import 'features/auth/presentation/pages/login_page.dart';
 import 'features/cart/presentation/bloc/cart_bloc.dart';
 import 'features/cart/presentation/pages/cart_page.dart';
-import 'features/catalog/data/datasources/catalog_local_ds.dart';
+import 'features/catalog/domain/repositories/catalog_repository.dart';
 import 'features/catalog/presentation/pages/catalog_page.dart';
 import 'features/orders/presentation/bloc/orders_bloc.dart';
 import 'features/orders/presentation/pages/orders_page.dart';
@@ -42,7 +42,7 @@ class MarketPulseApp extends StatelessWidget {
             if (authState.session == null) {
               return const LoginPage();
             }
-            return StoreShellPage(catalogCache: deps.catalogLocalCache);
+            return StoreShellPage(catalogRepository: deps.catalogRepository);
           },
         ),
       ),
@@ -51,9 +51,9 @@ class MarketPulseApp extends StatelessWidget {
 }
 
 class StoreShellPage extends StatefulWidget {
-  final CatalogLocalDataSource catalogCache;
+  final CatalogRepository catalogRepository;
 
-  const StoreShellPage({super.key, required this.catalogCache});
+  const StoreShellPage({super.key, required this.catalogRepository});
 
   @override
   State<StoreShellPage> createState() => _StoreShellPageState();
@@ -109,7 +109,7 @@ class _StoreShellPageState extends State<StoreShellPage> {
             const CartPage(),
             const OrdersPage(),
             const RfqPage(),
-            AccountPage(catalogCache: widget.catalogCache),
+            AccountPage(catalogRepository: widget.catalogRepository),
           ],
         ),
       ),
